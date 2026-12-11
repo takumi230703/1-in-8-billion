@@ -1,0 +1,125 @@
+.game-screen {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+  flex-grow: 1;
+  padding: 32px 20px;
+
+  @media (max-width: 760px) {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.person-card {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  place-content: center;
+  place-items: center;
+  font-size: 28px;
+  font-family: var(--heading);
+  color: var(--bg);
+  background: var(--accent);
+  margin-bottom: 8px;
+}
+
+.person-card h1 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.location {
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 0 0 20px;
+  text-align: left;
+}
+
+.stat dt {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.stat dd {
+  margin: 2px 0 0;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+.bio {
+  color: var(--text);
+  line-height: 145%;
+}
+
+.life-log {
+  width: 100%;
+  max-width: 280px;
+  flex-shrink: 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: left;
+
+  @media (max-width: 760px) {
+    max-width: 420px;
+  }
+}
+
+.life-log h2 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.life-log ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.life-log li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.life-log-age {
+  flex: 0 0 56px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.life-log-event {
+  color: var(--text-h);
+  font-size: 15px;
+  line-height: 140%;
+}
