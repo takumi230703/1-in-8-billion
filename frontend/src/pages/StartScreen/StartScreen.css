@@ -1,0 +1,266 @@
+/* Fonts: a serif for the big headline, a sans-serif for everything else */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap');
+
+.start-screen {
+  /* Colors — change these to restyle the whole screen */
+  --paper: #f3f1ec;
+  --card: #fbfaf7;
+  --ink: #1b2430;
+  --muted: #5e6b78;
+  --line: #dedbd3;
+  --accent: #c2502e;
+  --bar: #2f6f6a;
+  --bar-track: #e4e2dc;
+
+  min-height: 100vh;
+  padding: 48px 6vw 140px; /* bottom padding leaves room for the action bar */
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  box-sizing: border-box;
+}
+
+/* ---------- Two-column layout ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ---------- Left column ---------- */
+.meta {
+  margin: 0 0 24px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+  color: var(--bar);
+}
+
+.title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(64px, 10vw, 160px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.title-accent {
+  color: var(--accent);
+}
+
+.lede {
+  max-width: 560px;
+  margin: 40px 0 0;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.counter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.counter-value {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: 44px;
+  font-variant-numeric: tabular-nums; /* digits keep the same width, so the number doesn't jiggle */
+}
+
+.counter-label {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.footnote {
+  margin: 16px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+/* ---------- Right column: map ---------- */
+.hero-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.world-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-dot {
+  fill: var(--line);
+}
+
+.bubble {
+  fill: var(--accent);
+  fill-opacity: 0.85;
+  stroke: var(--paper);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.bubble-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.bubble-hit:hover {
+  stroke: var(--ink);
+  stroke-opacity: 0.3;
+  stroke-width: 2;
+}
+
+/* ---------- Right column: bar chart ---------- */
+.chart-card {
+  padding: 32px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.chart-card h2 {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: 28px;
+}
+
+.chart-subtitle {
+  margin: 8px 0 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.bar-chart {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Each row: label | bar | percentage */
+.bar-row {
+  display: grid;
+  grid-template-columns: 170px 1fr 56px;
+  align-items: center;
+  gap: 16px;
+  font-size: 16px;
+}
+
+.bar-track {
+  height: 10px;
+  background: var(--bar-track);
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--bar);
+  transition: width 0.6s ease;
+}
+
+.bar-percentage {
+  text-align: right;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- Floating action bar ---------- */
+.action-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 12px 12px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(27, 36, 48, 0.12);
+}
+
+.action-hint {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.reveal-button {
+  padding: 16px 48px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: 600 20px 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.reveal-button:hover {
+  filter: brightness(1.08);
+}
+
+.reveal-button:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Tooltip ---------- */
+.map-tooltip {
+  position: fixed;
+  transform: translate(12px, -110%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 8px;
+  font-size: 13px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ---------- Loading / error ---------- */
+.status {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.status.error {
+  color: var(--accent);
+}
+
+/* ---------- Smaller screens: stack the columns ---------- */
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .bar-row {
+    grid-template-columns: 120px 1fr 52px;
+  }
+
+  .action-hint {
+    display: none;
+  }
+}

@@ -25,7 +25,7 @@ function LoginScreen() {
 
     const { access_token: accessToken } = await response.json()
     localStorage.setItem('access_token', accessToken)
-    navigate('/game')
+    navigate('/start')
   }
 
   return (
